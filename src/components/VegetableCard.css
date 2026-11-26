@@ -1,0 +1,117 @@
+.vegetable-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0.4rem 1.2rem rgb(24 48 30 / 6%);
+}
+
+.vegetable-card__image-area {
+  position: relative;
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--color-accent-soft);
+}
+
+.vegetable-card__discount {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  color: #ffffff;
+  background: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.vegetable-card__like {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 1;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.vegetable-card__like.is-liked {
+  color: #d74455;
+}
+
+.vegetable-card__image {
+  width: 100%;
+  height: 10rem;
+  object-fit: contain;
+}
+
+.vegetable-card__image-fallback {
+  display: grid;
+  width: 100%;
+  height: 10rem;
+  place-items: center;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.vegetable-card__details {
+  padding: 1rem;
+}
+
+.vegetable-card__details h3 {
+  margin: 0;
+}
+
+.vegetable-card__details p {
+  margin: 0.4rem 0 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.vegetable-card__actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.vegetable-card__actions button {
+  flex: 1;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vegetable-card__save {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.vegetable-card__buy {
+  color: #ffffff;
+  background: var(--color-accent);
+}
+
+.vegetable-card button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .vegetable-card__actions {
+    flex-direction: column;
+  }
+}

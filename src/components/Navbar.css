@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --color-page: #f7f8f2;
+  --color-surface: #ffffff;
+  --color-text: #26332b;
+  --color-muted: #68756b;
+  --color-accent: #347c4b;
+  --color-accent-soft: #e8f2e8;
+  --color-border: #e1e8df;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #18201a;
+  --color-surface: #232d25;
+  --color-text: #edf4ed;
+  --color-muted: #b0beb1;
+  --color-accent: #91d19c;
+  --color-accent-soft: #2e4433;
+  --color-border: #3a493d;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__logo {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.navbar__categories {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navbar__category,
+.navbar__theme {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 0.9rem;
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navbar__category:hover,
+.navbar__category.is-active {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.navbar__theme {
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.navbar__theme:hover {
+  border-color: var(--color-accent);
+}
+
+.navbar button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .navbar__categories {
+    order: 3;
+    flex: 0 0 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+  }
+
+  .navbar__category {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .navbar__logo {
+    font-size: 1.2rem;
+  }
+
+  .navbar__theme {
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+  }
+}
